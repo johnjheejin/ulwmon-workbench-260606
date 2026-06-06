@@ -16,6 +16,8 @@ If you only read one file first, read `strategy.md`.
 - `task-template.md` — mini-plan template for bounded, evidence-based work
 - `auto-review-loop.md` — default plan → run → review → record → continue rhythm
 - `git-workflow.md` — use git as an audit trail for decisions and changes
+- `periodic-walkthrough-review.md` — recurring review workflow that compares progress against the intended walkthrough path
+- `periodic-review-task.md` — recurring review task prompt for automated upgrade passes
 - `bringup-checklist.md` — fail-fast checklist before serious autonomous runs
 - `monitoring-autonomy-plan.md` — how to make autonomy visible and diagnosable
 - `emulator-leverage-principles.md` — how to exploit emulator strengths without turning the task into cheating

@@ -141,3 +141,13 @@ For each meaningful experiment, record:
 - lesson: a faster research mode can be enabled without breaking the emulator bring-up path; this should improve progress velocity while remaining more controlled than unbounded fast-forward
 - evidence: updated `com.endrift.mgba-qt` preferences (`fastForwardRatio=4`, `frameskip=3`, `videoSync=0`, `audioSync=0`), clean mGBA restart, and scripting console ready message on port 8888 after reload
 - next action: run a new bounded autonomous session under the faster mode and compare operator-visible behavior
+
+## 2026-06-06 / EXP-012
+- task: Establish a recurring walkthrough-aligned review-and-upgrade workflow
+- fixed conditions: active Pokémon agent experimentation, English ROM baseline, desire for periodic autonomous self-review
+- variable under test: 15-minute recurring review loop that checks progress against the early-game walkthrough and applies low-risk upgrades when obvious
+- oracle: workflow docs created successfully and cron job scheduled successfully
+- verdict: VERIFIED
+- lesson: the project now has a periodic review loop that can keep pushing upgrades even while the main run strategy evolves; this should help detect drift and keep progress aligned with the intended route
+- evidence: `docs/pokemon-agent/periodic-walkthrough-review.md`, `docs/pokemon-agent/periodic-review-task.md`, cron job `pokemon-agent-periodic-review` (`3aa0da91-9f0d-4266-9751-dbfe291897e9`)
+- next action: let the recurring review loop run while continuing manual/autonomous upgrades in the main workspace
