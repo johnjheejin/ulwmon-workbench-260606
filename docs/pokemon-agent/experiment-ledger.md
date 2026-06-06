@@ -91,3 +91,13 @@ For each meaningful experiment, record:
 - lesson: the project now has an explicit execution rhythm and a git audit philosophy suited to long-running autonomous work
 - evidence: `docs/pokemon-agent/auto-review-loop.md`, `docs/pokemon-agent/git-workflow.md`
 - next action: move from documentation to concrete bring-up and first bounded execution
+
+## 2026-06-06 / EXP-007
+- task: Bring-up diagnosis for mGBA + mGBA-http on the English baseline ROM
+- fixed conditions: English ROM selected, local mGBA and self-contained mGBA-http prepared, socket script downloaded locally
+- variable under test: whether the emulator stack is failing to launch vs failing to connect
+- oracle: process launch checks, local HTTP endpoint checks, and runtime log inspection
+- verdict: VERIFIED
+- lesson: both `mGBA` and `mGBA-http` launch successfully on this machine; the remaining blocker is the Lua script not yet being loaded into the running mGBA instance, which leaves mGBA-http alive but game-control endpoints unusable
+- evidence: `/tmp/mgba-run.log`, `/tmp/mgba-http.log`, local process checks, HTTP responses (`/index.html` OK, `/core/getgametitle` 500)
+- next action: load `mGBASocketServer.lua` into the running mGBA instance, then rerun the connectivity probe
