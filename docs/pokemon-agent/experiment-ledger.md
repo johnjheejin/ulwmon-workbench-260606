@@ -171,3 +171,13 @@ For each meaningful experiment, record:
 - lesson: the strongest long-term upgrade path is not just better action selection, but a feedback loop where the agent interprets scenes like a human-designed game, aligns with the walkthrough, and remembers scene-specific lessons
 - evidence: `docs/pokemon-agent/human-cognition-feedback-loop.md`, `docs/pokemon-agent/scene-memory-schema.md`
 - next action: begin turning the scene-memory idea into practical prompt/runtime hints for early scenes
+
+## 2026-06-06 / EXP-015
+- task: Review active run behavior around the upstairs bedroom / house-exit route
+- fixed conditions: English Pokémon Red baseline, active run `00007-2026-06-06T08-39-24-572Z`, one-action-per-turn enforcement active
+- variable under test: whether explicit scene-hint injection for map 38 improves observation-action alignment by steering the agent away from repeated top-row bedroom interactions and toward the stair/exit route
+- oracle: source inspection plus active-run evidence showing the agent is in map 38 with real movement, but still oscillates around the bedroom and intermittently probes the top-right interaction spot with `A`
+- verdict: VERIFIED
+- lesson: a bedroom-specific hint already existed in code but was not actually included in the injected observation text, so the model was missing the most useful low-risk route cue at exactly the scene where it was needed
+- evidence: active run `00007-2026-06-06T08-39-24-572Z` (`events.jsonl`, `run.json`), and patched runtime prompt path in `external/pss-mgba/src/observation.ts`
+- next action: continue the run or the next bounded run with the scene hint now injected, and check whether map 38 transitions cleanly into downstairs / house-exit progress instead of repeated upstairs probing
