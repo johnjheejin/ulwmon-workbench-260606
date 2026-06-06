@@ -14,6 +14,9 @@ If you only read one file first, read `strategy.md`.
 - `milestone-oracles.md` — explicit milestone verification rules
 - `experiment-ledger.md` — durable cross-run project memory
 - `task-template.md` — mini-plan template for bounded, evidence-based work
+- `bringup-checklist.md` — fail-fast checklist before serious autonomous runs
+- `monitoring-autonomy-plan.md` — how to make autonomy visible and diagnosable
+- `pss-mgba-customization-plan.md` — focused adaptation plan for the target harness
 - `experiment-playbook.md` — concrete experiment loop, metrics, and logging templates
 - `setup-notes.md` — environment assumptions, ROM caveats, and practical warnings
 
@@ -22,12 +25,15 @@ If you only read one file first, read `strategy.md`.
 1. `strategy.md`
 2. `lazycodex-adaptation.md`
 3. `one-week-plan.md`
-4. `setup-notes.md`
-5. `milestone-oracles.md`
-6. `pss-mgba-analysis.md`
-7. `case-survey.md`
-8. `experiment-playbook.md`
-9. `experiment-ledger.md`
+4. `bringup-checklist.md`
+5. `setup-notes.md`
+6. `milestone-oracles.md`
+7. `monitoring-autonomy-plan.md`
+8. `pss-mgba-analysis.md`
+9. `pss-mgba-customization-plan.md`
+10. `case-survey.md`
+11. `experiment-playbook.md`
+12. `experiment-ledger.md`
 
 ## Working principles
 
