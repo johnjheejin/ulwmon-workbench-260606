@@ -131,3 +131,13 @@ For each meaningful experiment, record:
 - lesson: the screenshots are changing across turns, so the run is not a pure frozen no-op loop; however, the action policy is still weak and repetitive, so further prompt/monitoring refinement is needed
 - evidence: run `00003-2026-06-06T08-04-47-110Z`, 12 observation screenshots with changing hashes and sizes
 - next action: tighten early-state policy and add operator-facing review signals before longer autonomous runs
+
+## 2026-06-06 / EXP-011
+- task: Switch the emulator into a progress-oriented faster operating mode
+- fixed conditions: English baseline ROM, successful core bring-up, local mGBA preference-based speed control available
+- variable under test: bounded fast-forward ratio 4.0 with frameskip 3 and video/audio sync disabled
+- oracle: mGBA preference write succeeds, clean emulator restart succeeds, and the socket server can still be loaded again cleanly afterward
+- verdict: VERIFIED
+- lesson: a faster research mode can be enabled without breaking the emulator bring-up path; this should improve progress velocity while remaining more controlled than unbounded fast-forward
+- evidence: updated `com.endrift.mgba-qt` preferences (`fastForwardRatio=4`, `frameskip=3`, `videoSync=0`, `audioSync=0`), clean mGBA restart, and scripting console ready message on port 8888 after reload
+- next action: run a new bounded autonomous session under the faster mode and compare operator-visible behavior
