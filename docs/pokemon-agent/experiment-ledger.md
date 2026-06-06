@@ -201,3 +201,13 @@ For each meaningful experiment, record:
 - lesson: the deterministic sweep improved structure, but run `00008` still violated its own fallback rule at blocked tiles like `(4,5)` by repeating `Left` twice and later revisiting other already-failed edges. The missing piece was not another global bedroom instruction, but local memory made legible at decision time: from this exact tile, these directions already failed, so do not choose them again until the tile changes.
 - evidence: run `00008-2026-06-06T09-01-42-747Z` (`events.jsonl` shows repeated blocked same-tile attempts, including `(4,5)->Left` twice and later revisits in the bedroom loop), patch in `external/pss-mgba/src/observation.ts`, and test coverage in `external/pss-mgba/tests/observation.test.ts`
 - next action: let the next bounded run validate whether surfacing current-tile blocked-direction memory converts the bedroom sweep from oscillatory motion into a true stair-exit search
+
+## 2026-06-06 / EXP-018
+- task: Periodic review of the still-active bedroom run for route-model mismatch
+- fixed conditions: English Pokémon Red baseline, active run `00008-2026-06-06T09-01-42-747Z`, one-action-per-turn enforcement active, blocked-direction memory already exposed in observations
+- variable under test: whether replacing the bedroom's generic serpentine sweep policy with an explicit upper-right stair-approach policy better matches the real room layout and the walkthrough objective
+- oracle: active-run evidence should show a stable motion cycle that never reaches map transition, while source/test updates should confirm the observation text now explicitly names the upper-right stair opening as the route target and recommends movement that approaches it directly
+- verdict: VERIFIED
+- lesson: run `00008` is still alive and not totally harmful, but its local route model was wrong. The loop `(1,7) -> (1,6) -> (1,5) -> (2,5) -> (2,6) -> (2,7) -> ...` shows the agent obediently following a bad bedroom policy rather than randomly failing. The lowest-risk fix is not to stop the run, but to retune the prompt so map 38 is described as an upper-right stair approach problem instead of a bottom-row serpentine sweep.
+- evidence: run `00008-2026-06-06T09-01-42-747Z` latest `events.jsonl` observations/actions, scene check from `manual-room-check.png`, patch in `external/pss-mgba/src/observation.ts`, and passing validation in `external/pss-mgba/tests/observation.test.ts`
+- next action: keep the current run if desired, but restart into the next bounded run with the new bedroom hint so the updated policy can be exercised toward downstairs progress
