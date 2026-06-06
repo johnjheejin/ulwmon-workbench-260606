@@ -101,3 +101,13 @@ For each meaningful experiment, record:
 - lesson: both `mGBA` and `mGBA-http` launch successfully on this machine; the remaining blocker is the Lua script not yet being loaded into the running mGBA instance, which leaves mGBA-http alive but game-control endpoints unusable
 - evidence: `/tmp/mgba-run.log`, `/tmp/mgba-http.log`, local process checks, HTTP responses (`/index.html` OK, `/core/getgametitle` 500)
 - next action: load `mGBASocketServer.lua` into the running mGBA instance, then rerun the connectivity probe
+
+## 2026-06-06 / EXP-008
+- task: Complete core bring-up checks for the English baseline ROM
+- fixed conditions: clean mGBA restart, clean mGBA-http restart, Lua script loaded exactly once, English ROM loaded in mGBA
+- variable under test: whether the stack supports connectivity, screenshot capture, and basic button control end to end
+- oracle: port listen check on 8888, HTTP probe success on core endpoints, screenshot file creation, and basic A-button tap/frame advancement
+- verdict: VERIFIED
+- lesson: the baseline English ROM stack is now healthy through the core control path; connectivity, screenshot capture, and basic button control all work. The next blocker is no longer emulator bring-up but model configuration for `pss-mgba`.
+- evidence: `lsof` listen on port 8888, successful responses from `/core/currentframe`, `/core/getgamecode`, `/core/getgametitle`, `/mgba-http/button/getall`, screenshot output at `/tmp/pss-mgba-screen.png`, and frame advance during A-button tap test
+- next action: configure `external/pss-mgba/.env` with a valid model endpoint and API key, then run the first bounded `pnpm dev` session
