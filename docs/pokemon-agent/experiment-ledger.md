@@ -181,3 +181,13 @@ For each meaningful experiment, record:
 - lesson: a bedroom-specific hint already existed in code but was not actually included in the injected observation text, so the model was missing the most useful low-risk route cue at exactly the scene where it was needed
 - evidence: active run `00007-2026-06-06T08-39-24-572Z` (`events.jsonl`, `run.json`), and patched runtime prompt path in `external/pss-mgba/src/observation.ts`
 - next action: continue the run or the next bounded run with the scene hint now injected, and check whether map 38 transitions cleanly into downstairs / house-exit progress instead of repeated upstairs probing
+
+## 2026-06-06 / EXP-016
+- task: Periodic review of latest bounded run for bedroom-to-stairs alignment
+- fixed conditions: English Pokémon Red baseline, most recent run `00008-2026-06-06T09-01-42-747Z`, one-action-per-turn enforcement active, map 38 bedroom scene still active
+- variable under test: whether replacing a soft bedroom hint with an explicit position-keyed primary/fallback button recommendation improves adherence to the intended serpentine stair-search routine
+- oracle: review of `events.jsonl` should show real movement but route drift; code/test inspection should confirm the observation text now names an exact recommended next button and fallback for the current bedroom coordinates
+- verdict: VERIFIED
+- lesson: run `00008` was not frozen — it advanced from `(2,7)` to `(4,5)` on map 38 — but observation-action alignment was still weak because the hint described the bedroom search abstractly enough that the agent could drift between rows. A low-risk improvement is to inject a deterministic next-button recommendation and explicit blocked-edge fallback so the model commits to the sweep instead of improvising.
+- evidence: run `00008-2026-06-06T09-01-42-747Z` (`run.json`, `events.jsonl`), patch in `external/pss-mgba/src/observation.ts`, and validating coverage in `external/pss-mgba/tests/observation.test.ts`
+- next action: start the next bounded run and check whether map 38 now exits downstairs more reliably before making broader prompt or architecture changes
