@@ -191,3 +191,13 @@ For each meaningful experiment, record:
 - lesson: run `00008` was not frozen — it advanced from `(2,7)` to `(4,5)` on map 38 — but observation-action alignment was still weak because the hint described the bedroom search abstractly enough that the agent could drift between rows. A low-risk improvement is to inject a deterministic next-button recommendation and explicit blocked-edge fallback so the model commits to the sweep instead of improvising.
 - evidence: run `00008-2026-06-06T09-01-42-747Z` (`run.json`, `events.jsonl`), patch in `external/pss-mgba/src/observation.ts`, and validating coverage in `external/pss-mgba/tests/observation.test.ts`
 - next action: start the next bounded run and check whether map 38 now exits downstairs more reliably before making broader prompt or architecture changes
+
+## 2026-06-06 / EXP-017
+- task: Periodic review of the active `pss-mgba` bedroom run for repeated blocked-edge violations
+- fixed conditions: English Pokémon Red baseline, active process on iteration 8 / run `00008-2026-06-06T09-01-42-747Z`, one-action-per-turn enforcement active, deterministic bedroom sweep hint already present
+- variable under test: whether adding explicit current-tile blocked-direction memory to the observed prompt reduces immediate re-use of directions that already failed from the same bedroom tile
+- oracle: run evidence should show repeated same-tile failed moves despite the deterministic sweep policy; code/test inspection should confirm the observation text now surfaces blocked directions for the exact current tile from `stuckMemory`
+- verdict: VERIFIED
+- lesson: the deterministic sweep improved structure, but run `00008` still violated its own fallback rule at blocked tiles like `(4,5)` by repeating `Left` twice and later revisiting other already-failed edges. The missing piece was not another global bedroom instruction, but local memory made legible at decision time: from this exact tile, these directions already failed, so do not choose them again until the tile changes.
+- evidence: run `00008-2026-06-06T09-01-42-747Z` (`events.jsonl` shows repeated blocked same-tile attempts, including `(4,5)->Left` twice and later revisits in the bedroom loop), patch in `external/pss-mgba/src/observation.ts`, and test coverage in `external/pss-mgba/tests/observation.test.ts`
+- next action: let the next bounded run validate whether surfacing current-tile blocked-direction memory converts the bedroom sweep from oscillatory motion into a true stair-exit search
