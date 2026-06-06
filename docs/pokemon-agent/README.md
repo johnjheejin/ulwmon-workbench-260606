@@ -7,16 +7,20 @@ If you only read one file first, read `strategy.md`.
 ## Files
 
 - `strategy.md` — recommended strategy, milestones, and build order
+- `one-week-plan.md` — a practical seven-day execution plan
 - `case-survey.md` — external projects, papers, and what to borrow from each
+- `pss-mgba-analysis.md` — architecture notes and practical assessment of the target repo
 - `experiment-playbook.md` — concrete experiment loop, metrics, and logging templates
 - `setup-notes.md` — environment assumptions, ROM caveats, and practical warnings
 
 ## Recommended reading order
 
 1. `strategy.md`
-2. `setup-notes.md`
-3. `case-survey.md`
-4. `experiment-playbook.md`
+2. `one-week-plan.md`
+3. `setup-notes.md`
+4. `pss-mgba-analysis.md`
+5. `case-survey.md`
+6. `experiment-playbook.md`
 
 ## Working principles
 
