@@ -161,3 +161,13 @@ For each meaningful experiment, record:
 - lesson: the project should judge behavior not just by liveness or frame changes, but by whether the action is appropriate for the observed state and advances the route
 - evidence: `docs/pokemon-agent/observation-action-alignment.md`, updated `docs/pokemon-agent/periodic-review-task.md`
 - next action: continue runs while using alignment review as a standing criterion for future upgrades
+
+## 2026-06-06 / EXP-014
+- task: Define a higher-level feedback loop that harmonizes human-designed game cues, local context, walkthrough structure, and memory
+- fixed conditions: ongoing early-game experimentation, desire to improve cognition rather than only tweak actions
+- variable under test: project-level design principle and scene-memory structure for storing context-specific lessons
+- oracle: docs created successfully and integrated into the docs pack
+- verdict: VERIFIED
+- lesson: the strongest long-term upgrade path is not just better action selection, but a feedback loop where the agent interprets scenes like a human-designed game, aligns with the walkthrough, and remembers scene-specific lessons
+- evidence: `docs/pokemon-agent/human-cognition-feedback-loop.md`, `docs/pokemon-agent/scene-memory-schema.md`
+- next action: begin turning the scene-memory idea into practical prompt/runtime hints for early scenes
