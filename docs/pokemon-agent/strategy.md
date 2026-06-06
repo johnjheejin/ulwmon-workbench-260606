@@ -24,6 +24,7 @@ The central idea:
 - iteration speed
 - failure visibility
 - easy comparison between runs
+- progress velocity when it does not destroy interpretability
 
 ### Bad optimization targets (at the start)
 
@@ -113,13 +114,14 @@ Recommended order:
 Useful derived fields:
 
 - current map name/id
-n- tile position if reliable
+- tile position if reliable
 - facing direction
 - battle vs overworld
 - dialog active or not
 - menu active or not
 - recently failed movement edge
 
+Read-only memory introspection is strongly encouraged when it improves reliability and progress velocity.
 Do not dump large raw memory slices into prompts unless you know why.
 
 ## Phase 4 — Failure handling before intelligence

@@ -4,11 +4,13 @@
 
 Adapt `pss-mgba` into a version that supports:
 
-- Korean-ROM-aware experimentation
+- English-ROM-first baseline work and Korean-ROM-aware experimentation
 - milestone oracles
 - operator-visible monitoring
 - bounded autonomy modes
 - LazyCodex-style evidence-driven workflow
+- read-heavy, write-minimal emulator leverage
+- progress-oriented speed experimentation
 
 ## High-level strategy
 
@@ -92,7 +94,26 @@ Each mode can vary:
 - alert thresholds
 - evidence requirements
 
-## Priority 4 — Operator-facing monitoring
+## Priority 4 — Emulator leverage policy
+
+### Why
+You want to use emulator-native strengths to move faster without collapsing the task into cheating.
+
+### What to emphasize
+
+- read-only memory introspection
+- emulator status reads
+- compact derived state
+- careful speed-up experiments
+- explicit distinction between clean baseline and fast research mode
+
+### What to avoid
+
+- memory writes that shortcut progress
+- hidden state edits
+- acceleration that destroys observation quality or invalidates timing assumptions
+
+## Priority 5 — Operator-facing monitoring
 
 ### Why
 You want autonomy that is visible and diagnosable.
@@ -112,7 +133,7 @@ You want autonomy that is visible and diagnosable.
 Do not start with a fancy dashboard.
 First create a reliable health-summary block and make sure it is truthful.
 
-## Priority 5 — Experiment workflow layer
+## Priority 6 — Experiment workflow layer
 
 ### Why
 You want a LazyCodex-style workflow, not just raw runs.

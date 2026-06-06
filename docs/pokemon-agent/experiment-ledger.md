@@ -71,3 +71,13 @@ For each meaningful experiment, record:
 - lesson: the English ROM should be the baseline reference for initial bring-up and milestone validation; the Korean ROM should be treated as compatibility-uncertain
 - evidence: `/Users/daydreamer/Downloads/Pokemon - Red Version (E).gb`, `docs/pokemon-agent/setup-notes.md`
 - next action: begin harness bring-up using the English ROM
+
+## 2026-06-06 / EXP-005
+- task: Define emulator-leverage policy for project execution
+- fixed conditions: planning phase, baseline ROM selected, no live acceleration tests yet
+- variable under test: project policy favoring progress velocity with read-only introspection and careful speed-up
+- oracle: consistency review across strategy and customization docs
+- verdict: VERIFIED
+- lesson: the right bias is read-heavy, write-minimal, acceleration-aware experimentation aimed at faster progress rather than lowest cost
+- evidence: `docs/pokemon-agent/emulator-leverage-principles.md`, `docs/pokemon-agent/strategy.md`, `docs/pokemon-agent/pss-mgba-customization-plan.md`
+- next action: reflect this policy in bring-up and implementation planning

@@ -16,6 +16,7 @@ If you only read one file first, read `strategy.md`.
 - `task-template.md` — mini-plan template for bounded, evidence-based work
 - `bringup-checklist.md` — fail-fast checklist before serious autonomous runs
 - `monitoring-autonomy-plan.md` — how to make autonomy visible and diagnosable
+- `emulator-leverage-principles.md` — how to exploit emulator strengths without turning the task into cheating
 - `pss-mgba-customization-plan.md` — focused adaptation plan for the target harness
 - `experiment-playbook.md` — concrete experiment loop, metrics, and logging templates
 - `setup-notes.md` — environment assumptions, ROM caveats, and practical warnings
@@ -29,11 +30,12 @@ If you only read one file first, read `strategy.md`.
 5. `setup-notes.md`
 6. `milestone-oracles.md`
 7. `monitoring-autonomy-plan.md`
-8. `pss-mgba-analysis.md`
-9. `pss-mgba-customization-plan.md`
-10. `case-survey.md`
-11. `experiment-playbook.md`
-12. `experiment-ledger.md`
+8. `emulator-leverage-principles.md`
+9. `pss-mgba-analysis.md`
+10. `pss-mgba-customization-plan.md`
+11. `case-survey.md`
+12. `experiment-playbook.md`
+13. `experiment-ledger.md`
 
 ## Working principles
 
