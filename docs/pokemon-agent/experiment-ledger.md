@@ -81,3 +81,13 @@ For each meaningful experiment, record:
 - lesson: the right bias is read-heavy, write-minimal, acceleration-aware experimentation aimed at faster progress rather than lowest cost
 - evidence: `docs/pokemon-agent/emulator-leverage-principles.md`, `docs/pokemon-agent/strategy.md`, `docs/pokemon-agent/pss-mgba-customization-plan.md`
 - next action: reflect this policy in bring-up and implementation planning
+
+## 2026-06-06 / EXP-006
+- task: Define the project's default auto-review and git-audit workflow
+- fixed conditions: planning phase, no live bounded run yet
+- variable under test: default operating rhythm of plan -> run -> review -> record -> continue
+- oracle: workflow consistency review across project docs
+- verdict: VERIFIED
+- lesson: the project now has an explicit execution rhythm and a git audit philosophy suited to long-running autonomous work
+- evidence: `docs/pokemon-agent/auto-review-loop.md`, `docs/pokemon-agent/git-workflow.md`
+- next action: move from documentation to concrete bring-up and first bounded execution

@@ -14,6 +14,8 @@ If you only read one file first, read `strategy.md`.
 - `milestone-oracles.md` — explicit milestone verification rules
 - `experiment-ledger.md` — durable cross-run project memory
 - `task-template.md` — mini-plan template for bounded, evidence-based work
+- `auto-review-loop.md` — default plan → run → review → record → continue rhythm
+- `git-workflow.md` — use git as an audit trail for decisions and changes
 - `bringup-checklist.md` — fail-fast checklist before serious autonomous runs
 - `monitoring-autonomy-plan.md` — how to make autonomy visible and diagnosable
 - `emulator-leverage-principles.md` — how to exploit emulator strengths without turning the task into cheating
@@ -33,9 +35,11 @@ If you only read one file first, read `strategy.md`.
 8. `emulator-leverage-principles.md`
 9. `pss-mgba-analysis.md`
 10. `pss-mgba-customization-plan.md`
-11. `case-survey.md`
-12. `experiment-playbook.md`
-13. `experiment-ledger.md`
+11. `auto-review-loop.md`
+12. `git-workflow.md`
+13. `case-survey.md`
+14. `experiment-playbook.md`
+15. `experiment-ledger.md`
 
 ## Working principles
 
