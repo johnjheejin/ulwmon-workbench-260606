@@ -111,3 +111,23 @@ For each meaningful experiment, record:
 - lesson: the baseline English ROM stack is now healthy through the core control path; connectivity, screenshot capture, and basic button control all work. The next blocker is no longer emulator bring-up but model configuration for `pss-mgba`.
 - evidence: `lsof` listen on port 8888, successful responses from `/core/currentframe`, `/core/getgamecode`, `/core/getgametitle`, `/mgba-http/button/getall`, screenshot output at `/tmp/pss-mgba-screen.png`, and frame advance during A-button tap test
 - next action: configure `external/pss-mgba/.env` with a valid model endpoint and API key, then run the first bounded `pnpm dev` session
+
+## 2026-06-06 / EXP-009
+- task: Stop same-turn tool loops in the first live `pss-mgba` run
+- fixed conditions: English ROM baseline, valid model config, clean emulator stack, first live agent run showed A-spam inside one turn
+- variable under test: interrupt the active session after the first `continue` result so each outer turn yields exactly one control action
+- oracle: run log should show one step per turn instead of many repeated steps in the same turn
+- verdict: VERIFIED
+- lesson: the one-action-per-turn local interrupt works and converts intra-turn A spam into bounded per-turn behavior, which is much easier to monitor and review
+- evidence: run `00002-2026-06-06T08-03-15-419Z`, logs showing `! turn aborted` after a single action per turn
+- next action: reduce cross-turn repetition and improve early-state decision quality
+
+## 2026-06-06 / EXP-010
+- task: Evaluate whether repeated early actions are pure no-op loops or evolving state transitions
+- fixed conditions: one-action-per-turn enforcement enabled
+- variable under test: observation changes across early turns under the current prompting policy
+- oracle: screenshot hashes across observations should show whether state is changing materially
+- verdict: VERIFIED
+- lesson: the screenshots are changing across turns, so the run is not a pure frozen no-op loop; however, the action policy is still weak and repetitive, so further prompt/monitoring refinement is needed
+- evidence: run `00003-2026-06-06T08-04-47-110Z`, 12 observation screenshots with changing hashes and sizes
+- next action: tighten early-state policy and add operator-facing review signals before longer autonomous runs
