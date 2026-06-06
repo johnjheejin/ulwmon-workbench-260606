@@ -1,0 +1,63 @@
+# Experiment Ledger
+
+This file is the durable cross-run memory for meaningful experiments.
+A result is not part of project memory until it is logged here or in a linked batch note.
+
+## How to use this file
+
+For each meaningful experiment, record:
+
+- date
+- task or milestone
+- fixed conditions
+- variable under test
+- oracle used
+- verdict
+- short lesson
+- next action
+
+## Entry template
+
+```md
+## YYYY-MM-DD / EXP-XXX
+- task:
+- fixed conditions:
+- variable under test:
+- oracle:
+- verdict: VERIFIED / FAILED / INCONCLUSIVE
+- lesson:
+- evidence:
+- next action:
+```
+
+## Entries
+
+## 2026-06-06 / EXP-001
+- task: Initial research framing and strategy pack creation
+- fixed conditions: early planning phase, no live harness run yet
+- variable under test: none
+- oracle: documentation completeness review
+- verdict: VERIFIED
+- lesson: the project now has a reusable strategy, survey, and experiment framework
+- evidence: docs in `docs/pokemon-agent/`
+- next action: perform environment bring-up and first control validation
+
+## 2026-06-06 / EXP-002
+- task: Analyze `pss-mgba` as the main candidate harness
+- fixed conditions: upstream repo cloned locally for reading only
+- variable under test: none
+- oracle: code-structure review against project needs
+- verdict: VERIFIED
+- lesson: `pss-mgba` is a strong research harness, with Korean ROM compatibility as the main early uncertainty
+- evidence: `docs/pokemon-agent/pss-mgba-analysis.md`
+- next action: create bring-up checklist and customization plan
+
+## 2026-06-06 / EXP-003
+- task: Adapt LazyCodex concepts to the Pokémon agent project
+- fixed conditions: documentation and planning phase
+- variable under test: workflow design based on plan + oracle + evidence
+- oracle: internal consistency review across the docs pack
+- verdict: VERIFIED
+- lesson: "plan + bounded experiment + oracle + written verdict" is a strong operating model for this project
+- evidence: `docs/pokemon-agent/lazycodex-adaptation.md`, `docs/pokemon-agent/milestone-oracles.md`
+- next action: add bring-up and task-template artifacts, then begin execution

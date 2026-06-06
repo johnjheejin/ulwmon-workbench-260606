@@ -10,17 +10,24 @@ If you only read one file first, read `strategy.md`.
 - `one-week-plan.md` — a practical seven-day execution plan
 - `case-survey.md` — external projects, papers, and what to borrow from each
 - `pss-mgba-analysis.md` — architecture notes and practical assessment of the target repo
+- `lazycodex-adaptation.md` — how to translate LazyCodex concepts into this game-agent project
+- `milestone-oracles.md` — explicit milestone verification rules
+- `experiment-ledger.md` — durable cross-run project memory
+- `task-template.md` — mini-plan template for bounded, evidence-based work
 - `experiment-playbook.md` — concrete experiment loop, metrics, and logging templates
 - `setup-notes.md` — environment assumptions, ROM caveats, and practical warnings
 
 ## Recommended reading order
 
 1. `strategy.md`
-2. `one-week-plan.md`
-3. `setup-notes.md`
-4. `pss-mgba-analysis.md`
-5. `case-survey.md`
-6. `experiment-playbook.md`
+2. `lazycodex-adaptation.md`
+3. `one-week-plan.md`
+4. `setup-notes.md`
+5. `milestone-oracles.md`
+6. `pss-mgba-analysis.md`
+7. `case-survey.md`
+8. `experiment-playbook.md`
+9. `experiment-ledger.md`
 
 ## Working principles
 
