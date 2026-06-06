@@ -61,3 +61,13 @@ For each meaningful experiment, record:
 - lesson: "plan + bounded experiment + oracle + written verdict" is a strong operating model for this project
 - evidence: `docs/pokemon-agent/lazycodex-adaptation.md`, `docs/pokemon-agent/milestone-oracles.md`
 - next action: add bring-up and task-template artifacts, then begin execution
+
+## 2026-06-06 / EXP-004
+- task: Select the primary reference ROM for initial harness work
+- fixed conditions: ROM inspection phase, no live emulator run yet
+- variable under test: English ROM as baseline candidate vs Korean translated ROM as secondary target
+- oracle: ROM metadata inspection plus release-history reasoning
+- verdict: VERIFIED
+- lesson: the English ROM should be the baseline reference for initial bring-up and milestone validation; the Korean ROM should be treated as compatibility-uncertain
+- evidence: `/Users/daydreamer/Downloads/Pokemon - Red Version (E).gb`, `docs/pokemon-agent/setup-notes.md`
+- next action: begin harness bring-up using the English ROM

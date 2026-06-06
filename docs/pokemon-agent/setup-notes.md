@@ -1,6 +1,8 @@
 # Setup Notes and Practical Caveats
 
-## Your current ROM situation
+## Current ROM inventory
+
+### 1. Korean translated ROM candidate
 
 Observed local file:
 
@@ -13,6 +15,32 @@ Detected by `file` as:
 SHA-256 observed:
 
 - `8ac02d8549664830dcd0bb5c97a0bbd45738ff4dcd55e42e9995c4a6ae668de6`
+
+Working assumption:
+
+- translated / unofficial / compatibility-uncertain ROM
+
+### 2. English ROM candidate
+
+Observed local file:
+
+- `/Users/daydreamer/Downloads/Pokemon - Red Version (E).gb`
+
+Detected by `file` as:
+
+- Game Boy ROM image: `POKEMON RED` (Rev.00) [SGB] [MBC3+RAM+BATT]
+
+SHA-1 observed:
+
+- `5713d0f37ebb9d1de9ba018f178ddcb6aa3335ac`
+
+SHA-256 observed:
+
+- `770845dc1607e14c74c85c5c02303c01efeba9b01310aef60825f3af1f74f5bf`
+
+Working assumption:
+
+- primary reference ROM candidate for initial harness work
 
 ## Why this matters
 
@@ -29,14 +57,15 @@ A translated ROM may still boot and play fine, but the harness may misread RAM-d
 
 ## Practical recommendation
 
-Treat the Korean ROM as a valid experiment target, but not as a guaranteed reference ROM.
+Use the English ROM as the primary reference ROM for initial harness bring-up and milestone work.
+Treat the Korean ROM as a secondary experiment target, not as the baseline reference.
 
 That means:
 
-1. try it first
-2. verify whether screenshot-only control still works
-3. verify whether RAM-derived state matches reality
-4. if RAM is unstable, compare against a known reference Pokémon Red ROM
+1. bring up the harness on the English ROM first
+2. verify screenshot, control, RAM state, and milestone behavior there
+3. establish a baseline configuration on the English ROM
+4. only then compare the Korean ROM against that baseline
 
 ## Environment assumptions from the projects surveyed
 
