@@ -18,6 +18,7 @@ If you only read one file first, read `strategy.md`.
 - `git-workflow.md` — use git as an audit trail for decisions and changes
 - `periodic-walkthrough-review.md` — recurring review workflow that compares progress against the intended walkthrough path
 - `periodic-review-task.md` — recurring review task prompt for automated upgrade passes
+- `observation-action-alignment.md` — review standard for checking whether actions truly match observed game state
 - `bringup-checklist.md` — fail-fast checklist before serious autonomous runs
 - `monitoring-autonomy-plan.md` — how to make autonomy visible and diagnosable
 - `emulator-leverage-principles.md` — how to exploit emulator strengths without turning the task into cheating

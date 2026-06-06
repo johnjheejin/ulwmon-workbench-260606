@@ -32,6 +32,7 @@ Review the latest active or most recent `pss-mgba` run in the workspace.
 - compare current state against the walkthrough target
 - inspect recent actions and repetition patterns
 - inspect supervisor and stuck behavior
+- explicitly evaluate observation-action alignment: whether the observed state, chosen action, and resulting change actually fit the intended walkthrough route
 - decide `KEEP`, `TUNE`, `STOP`, or `BRANCH`
 
 ### Auto-apply policy

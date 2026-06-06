@@ -151,3 +151,13 @@ For each meaningful experiment, record:
 - lesson: the project now has a periodic review loop that can keep pushing upgrades even while the main run strategy evolves; this should help detect drift and keep progress aligned with the intended route
 - evidence: `docs/pokemon-agent/periodic-walkthrough-review.md`, `docs/pokemon-agent/periodic-review-task.md`, cron job `pokemon-agent-periodic-review` (`3aa0da91-9f0d-4266-9751-dbfe291897e9`)
 - next action: let the recurring review loop run while continuing manual/autonomous upgrades in the main workspace
+
+## 2026-06-06 / EXP-013
+- task: Promote observation-action alignment to a first-class review axis
+- fixed conditions: active runs show visible movement and changing screens, but it remains important to distinguish true route-aligned progress from noisy motion
+- variable under test: explicit review standard that checks whether observed state, chosen action, and resulting outcome fit the intended walkthrough path
+- oracle: docs added successfully and periodic review task updated to include alignment checks
+- verdict: VERIFIED
+- lesson: the project should judge behavior not just by liveness or frame changes, but by whether the action is appropriate for the observed state and advances the route
+- evidence: `docs/pokemon-agent/observation-action-alignment.md`, updated `docs/pokemon-agent/periodic-review-task.md`
+- next action: continue runs while using alignment review as a standing criterion for future upgrades
